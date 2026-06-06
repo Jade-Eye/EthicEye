@@ -1,0 +1,54 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# VS
+.vs/
+.vscode/
+
+# Python Cache
+.pytest_cache/
+
+# Laravel
+node_modules/
+vendor/
+
+# Storage
+storage/uploaded_videos/
+storage/extracted_frames/
+storage/processed_frames/
+storage/duplicate_removed/
+
+# Models
+models/
+
+# Temporary
+temp/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Database Backups
+backups/
+
+# Training Output
+runs/
+
+# Ultralytics
+wandb/
+
+# PostgreSQL Dumps
+*.backup
+*.sql.bak
