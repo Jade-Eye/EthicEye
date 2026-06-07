@@ -54,3 +54,5 @@ CREATE INDEX IX_InferenceTest_ModelVersionId
 ON InferenceTest(ModelVersionId);
 
 
+ALTER TABLE frameextractionjob
+ADD COLUMN updatedat TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
