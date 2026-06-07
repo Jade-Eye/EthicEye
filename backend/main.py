@@ -14,6 +14,7 @@ from api.datasetversions.routes import router as datasetversion_router # for dat
 
 from api.videos.routes import router as video_router # for videos, which are individual video files that can be used for training and evaluation of anomaly detection models.
 
+from api.frame_extraction_jobs.routes import router as frame_extraction_job_router # for frame extraction jobs, which are used to extract frames from videos for training and evaluation of anomaly detection models.
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -26,7 +27,7 @@ app.include_router(category_router)
 app.include_router(dataset_router)
 app.include_router(datasetversion_router)
 app.include_router(video_router)
-
+app.include_router(frame_extraction_job_router)
 
 @app.get("/")
 def root():
