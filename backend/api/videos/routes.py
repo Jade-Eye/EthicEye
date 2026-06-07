@@ -32,6 +32,10 @@ from schemas.video_schema import (
     VideoResponse
 )
 
+from fastapi import UploadFile
+from fastapi import File
+from fastapi import Form
+
 router = APIRouter(
     prefix="/api/videos",
     tags=["Videos"]
@@ -106,4 +110,24 @@ def create_video(
     return service.create_video(
         db,
         request
+    )
+
+
+@router.post(
+    "/upload",
+    response_model=VideoResponse
+)
+def upload_video(
+    datasetversionid: int = Form(...),
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Upload a video file.
+    """
+
+    return service.upload_video(
+        db,
+        datasetversionid,
+        file
     )
