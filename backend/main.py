@@ -6,9 +6,11 @@ from fastapi import FastAPI
 
 from core.config import settings
 
-from api.categories.routes import router as category_router
+from api.categories.routes import router as category_router # For Anaomaly detection categories
 
-from api.datasets.routes import router as dataset_router
+from api.datasets.routes import router as dataset_router # for datasets, which are collections of data that can be used for training and evaluation of anomaly detection models. 
+
+from api.datasetversions.routes import router as datasetversion_router # for dataset versions, which are specific versions of datasets that can be used for training and evaluation of anomaly detection models.
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -17,6 +19,7 @@ app = FastAPI(
 
 app.include_router(category_router)
 app.include_router(dataset_router)
+app.include_router(datasetversion_router)
 
 @app.get("/")
 def root():
