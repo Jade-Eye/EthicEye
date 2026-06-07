@@ -12,14 +12,21 @@ from api.datasets.routes import router as dataset_router # for datasets, which a
 
 from api.datasetversions.routes import router as datasetversion_router # for dataset versions, which are specific versions of datasets that can be used for training and evaluation of anomaly detection models.
 
+from api.videos.routes import router as video_router # for videos, which are individual video files that can be used for training and evaluation of anomaly detection models.
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION
 )
-
+#----------------------------------------------------------------
+# Include API routers
+#----------------------------------------------------------------
 app.include_router(category_router)
 app.include_router(dataset_router)
 app.include_router(datasetversion_router)
+app.include_router(video_router)
+
 
 @app.get("/")
 def root():
