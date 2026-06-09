@@ -50,3 +50,16 @@ def create_job(
         db,
         request
     )
+
+@router.post(
+    "/{job_id}/execute",
+    response_model=FrameExtractionJobResponse
+)
+def execute_job(
+    job_id: int,
+    db: Session = Depends(get_db)
+):
+    return service.execute_job(
+        db,
+        job_id
+    )

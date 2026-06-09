@@ -45,3 +45,17 @@ class FrameExtractionJobRepository:
         db.refresh(job)
 
         return job
+    
+    """
+    Update existing job.
+    """
+    def update(
+        self,
+        db: Session,
+        job: FrameExtractionJob
+    ):
+        db.commit()
+
+        db.refresh(job)
+
+        return job

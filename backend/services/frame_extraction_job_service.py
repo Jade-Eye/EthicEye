@@ -16,6 +16,13 @@ from repositories.frame_extraction_job_repository import (
     FrameExtractionJobRepository
 )
 
+from datetime import datetime
+from pathlib import Path
+
+from services.frame_service import (
+    FrameService
+)
+
 
 class FrameExtractionJobService:
 
@@ -28,6 +35,12 @@ class FrameExtractionJobService:
         self.job_repository = (
             FrameExtractionJobRepository()
         )
+
+        self.frame_service = (
+             FrameService()
+        )
+
+        
 
     def get_jobs(
         self,
@@ -62,6 +75,87 @@ class FrameExtractionJobService:
         )
 
         return self.job_repository.create(
+            db,
+            job
+        )
+    
+    def execute_job(
+    self,
+    db,
+    job_id: int
+    ):
+        """
+        Execute frame extraction.
+        """
+
+        job = self.job_repository.get_by_id(
+            db,
+            job_id
+        )
+
+        if job is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Job not found"
+            )
+
+        video = self.video_repository.get_by_id(
+            db,
+            job.videoid
+        )
+
+        if video is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Video not found"
+            )
+
+        job.status = "Running"
+
+        job.startedat = datetime.utcnow()
+
+        self.job_repository.update(
+            db,
+            job
+        )
+
+        output_directory = (
+            Path("../storage/extracted_frames")
+            /
+            f"dataset_version_{video.datasetversionid}"
+            /
+            f"job_{job.id}"
+        )
+
+        result = (
+            self.frame_service.extract_frames(
+                video_path=video.filepath,
+                output_directory=str(
+                    output_directory
+                ),
+                extraction_fps=float(
+                    job.extractionfps
+                )
+            )
+        )
+
+        job.totalframesextracted = (
+            result["saved_frames"]
+        )
+
+        job.remainingframes = (
+            result["saved_frames"]
+        )
+
+        job.duplicateframesremoved = 0
+
+        job.status = "Completed"
+
+        job.completedat = (
+            datetime.utcnow()
+        )
+
+        return self.job_repository.update(
             db,
             job
         )
