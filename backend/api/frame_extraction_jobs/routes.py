@@ -63,3 +63,18 @@ def execute_job(
         db,
         job_id
     )
+
+@router.post(
+    "/{job_id}/remove-duplicates"
+)
+def remove_duplicates(
+    job_id: int,
+    db: Session = Depends(get_db)
+):
+    return (
+        service
+        .execute_duplicate_removal(
+            db,
+            job_id
+        )
+    )

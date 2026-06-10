@@ -23,6 +23,14 @@ from services.frame_service import (
     FrameService
 )
 
+from pathlib import Path
+
+from datetime import datetime
+
+from services.duplicate_frame_service import (
+    DuplicateFrameService
+)
+
 
 class FrameExtractionJobService:
 
@@ -39,20 +47,16 @@ class FrameExtractionJobService:
         self.frame_service = (
              FrameService()
         )
+        self.duplicate_service = (
+            DuplicateFrameService()
+        )
 
         
 
-    def get_jobs(
-        self,
-        db
-    ):
+    def get_jobs( self, db ):
         return self.job_repository.get_all(db)
 
-    def create_job(
-        self,
-        db,
-        request
-    ):
+    def create_job( self, db, request ):
         """
         Validate video exists
         before creating extraction job.
@@ -79,11 +83,7 @@ class FrameExtractionJobService:
             job
         )
     
-    def execute_job(
-    self,
-    db,
-    job_id: int
-    ):
+    def execute_job( self, db, job_id: int ):
         """
         Execute frame extraction.
         """
@@ -159,3 +159,56 @@ class FrameExtractionJobService:
             db,
             job
         )
+    
+    def execute_duplicate_removal(
+        self,
+        db,
+        job_id: int
+    ):
+        """
+        Remove duplicate frames from
+        an already executed extraction job.
+        """
+
+        job = self.job_repository.get_by_id(
+            db,
+            job_id
+        )
+
+        if job is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Job not found"
+            )
+
+        frame_directory = (
+            f"../storage/extracted_frames/"
+            f"dataset_version_"
+            f"{job.video.datasetversionid}/"
+            f"job_{job.id}"
+        )
+
+        cleaned_directory = ( f"{frame_directory}_cleaned" )
+
+        result = self.duplicate_service.remove_duplicates( frame_directory, cleaned_directory )
+
+        job.duplicateframesremoved = (
+            result["duplicates_removed"]
+        )
+
+        job.remainingframes = (
+            result["remaining_frames"]
+        )
+
+        self.job_repository.update(
+            db,
+            job
+        )
+
+        return {
+            "jobid": job.id,
+            "duplicatesremoved":
+                result["duplicates_removed"],
+            "remainingframes":
+                result["remaining_frames"]
+        }

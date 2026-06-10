@@ -11,20 +11,13 @@ from models.frame_extraction_job import (
 
 class FrameExtractionJobRepository:
 
-    def get_all(
-        self,
-        db: Session
-    ):
+    def get_all( self, db: Session ):
         return (
             db.query(FrameExtractionJob)
             .all()
         )
 
-    def get_by_id(
-        self,
-        db: Session,
-        job_id: int
-    ):
+    def get_by_id( self, db: Session, job_id: int ):
         return (
             db.query(FrameExtractionJob)
             .filter(
@@ -33,11 +26,7 @@ class FrameExtractionJobRepository:
             .first()
         )
 
-    def create(
-        self,
-        db: Session,
-        job: FrameExtractionJob
-    ):
+    def create( self, db: Session, job: FrameExtractionJob ):
         db.add(job)
 
         db.commit()
@@ -49,11 +38,8 @@ class FrameExtractionJobRepository:
     """
     Update existing job.
     """
-    def update(
-        self,
-        db: Session,
-        job: FrameExtractionJob
-    ):
+    def update( self, db: Session, job: FrameExtractionJob ):
+        """ Persist Changes"""
         db.commit()
 
         db.refresh(job)
