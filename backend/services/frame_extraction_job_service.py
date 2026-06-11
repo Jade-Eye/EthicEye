@@ -2,10 +2,19 @@
 Frame Extraction Job Service
 """
 
+from datetime import datetime
+from pathlib import Path
+
+import cv2
+
 from fastapi import HTTPException
 
 from models.frame_extraction_job import (
     FrameExtractionJob
+)
+
+from models.frame_image import (
+    FrameImage
 )
 
 from repositories.video_repository import (
@@ -16,16 +25,13 @@ from repositories.frame_extraction_job_repository import (
     FrameExtractionJobRepository
 )
 
-from datetime import datetime
-from pathlib import Path
+from repositories.frame_image_repository import (
+    FrameImageRepository
+)
 
 from services.frame_service import (
     FrameService
 )
-
-from pathlib import Path
-
-from datetime import datetime
 
 from services.duplicate_frame_service import (
     DuplicateFrameService
@@ -33,6 +39,10 @@ from services.duplicate_frame_service import (
 
 
 class FrameExtractionJobService:
+    """
+    Handles creation and execution of
+    frame extraction jobs.
+    """
 
     def __init__(self):
 
@@ -44,22 +54,38 @@ class FrameExtractionJobService:
             FrameExtractionJobRepository()
         )
 
-        self.frame_service = (
-             FrameService()
+        self.frame_image_repository = (
+            FrameImageRepository()
         )
+
+        self.frame_service = (
+            FrameService()
+        )
+
         self.duplicate_service = (
             DuplicateFrameService()
         )
 
-        
+    def get_jobs(
+        self,
+        db
+    ):
+        """
+        Return all extraction jobs.
+        """
 
-    def get_jobs( self, db ):
         return self.job_repository.get_all(db)
 
-    def create_job( self, db, request ):
+    def create_job(
+        self,
+        db,
+        request
+    ):
         """
-        Validate video exists
-        before creating extraction job.
+        Create a new extraction job.
+
+        Validates that the video exists
+        before creating the job.
         """
 
         video = self.video_repository.get_by_id(
@@ -82,11 +108,21 @@ class FrameExtractionJobService:
             db,
             job
         )
-    
-    def execute_job( self, db, job_id: int ):
+
+    def execute_job(
+        self,
+        db,
+        job_id: int
+    ):
         """
-        Execute frame extraction.
+        Execute frame extraction and
+        register all extracted frames
+        in the database.
         """
+
+        # ----------------------------------------
+        # Validate job
+        # ----------------------------------------
 
         job = self.job_repository.get_by_id(
             db,
@@ -99,6 +135,10 @@ class FrameExtractionJobService:
                 detail="Job not found"
             )
 
+        # ----------------------------------------
+        # Validate video
+        # ----------------------------------------
+
         video = self.video_repository.get_by_id(
             db,
             job.videoid
@@ -110,6 +150,10 @@ class FrameExtractionJobService:
                 detail="Video not found"
             )
 
+        # ----------------------------------------
+        # Mark job as running
+        # ----------------------------------------
+
         job.status = "Running"
 
         job.startedat = datetime.utcnow()
@@ -119,6 +163,10 @@ class FrameExtractionJobService:
             job
         )
 
+        # ----------------------------------------
+        # Build output folder
+        # ----------------------------------------
+
         output_directory = (
             Path("../storage/extracted_frames")
             /
@@ -127,7 +175,11 @@ class FrameExtractionJobService:
             f"job_{job.id}"
         )
 
-        result = (
+        # ----------------------------------------
+        # Extract frames
+        # ----------------------------------------
+
+        saved_frames = (
             self.frame_service.extract_frames(
                 video_path=video.filepath,
                 output_directory=str(
@@ -139,15 +191,57 @@ class FrameExtractionJobService:
             )
         )
 
-        job.totalframesextracted = (
-            result["saved_frames"]
-        )
+        # ----------------------------------------
+        # Register extracted images
+        # ----------------------------------------
 
-        job.remainingframes = (
-            result["saved_frames"]
+        images = []
+
+        for image_path in output_directory.glob(
+            "*.jpg"
+        ):
+
+            image = cv2.imread(
+                str(image_path)
+            )
+
+            if image is None:
+                continue
+
+            height, width = (
+                image.shape[:2]
+            )
+
+            images.append(
+                FrameImage(
+                    frameextractionjobid=job.id,
+                    filename=image_path.name,
+                    filepath=str(image_path),
+                    width=width,
+                    height=height
+                )
+            )
+
+        if images:
+
+            self.frame_image_repository.create_many(
+                db,
+                images
+            )
+
+        # ----------------------------------------
+        # Update job statistics
+        # ----------------------------------------
+
+        job.totalframesextracted = (
+            saved_frames
         )
 
         job.duplicateframesremoved = 0
+
+        job.remainingframes = (
+            saved_frames
+        )
 
         job.status = "Completed"
 
@@ -159,7 +253,7 @@ class FrameExtractionJobService:
             db,
             job
         )
-    
+
     def execute_duplicate_removal(
         self,
         db,
@@ -188,9 +282,17 @@ class FrameExtractionJobService:
             f"job_{job.id}"
         )
 
-        cleaned_directory = ( f"{frame_directory}_cleaned" )
+        cleaned_directory = (
+            f"{frame_directory}_cleaned"
+        )
 
-        result = self.duplicate_service.remove_duplicates( frame_directory, cleaned_directory )
+        result = (
+            self.duplicate_service
+            .remove_duplicates(
+                frame_directory,
+                cleaned_directory
+            )
+        )
 
         job.duplicateframesremoved = (
             result["duplicates_removed"]

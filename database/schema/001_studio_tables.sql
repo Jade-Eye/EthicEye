@@ -264,3 +264,106 @@ CREATE TABLE IF NOT EXISTS Category
 
     UpdatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Label class categories
+CREATE TABLE labelclass
+(
+    id BIGSERIAL PRIMARY KEY,
+
+    categoryid BIGINT NOT NULL,
+
+    name VARCHAR(100) NOT NULL,
+
+    description TEXT,
+
+    labeltype VARCHAR(50) NOT NULL,
+
+    status VARCHAR(50) DEFAULT 'Active',
+
+    createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updatedat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_labelclass_category
+        FOREIGN KEY(categoryid)
+        REFERENCES category(id)
+);
+
+CREATE TABLE frameimage
+(
+    id BIGSERIAL PRIMARY KEY,
+
+    frameextractionjobid BIGINT NOT NULL,
+
+    filename VARCHAR(255) NOT NULL,
+
+    filepath TEXT NOT NULL,
+
+    width INTEGER,
+
+    height INTEGER,
+
+    annotationstatus VARCHAR(50)
+        DEFAULT 'Pending',
+
+    createdat TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updatedat TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_frameimage_job
+        FOREIGN KEY(frameextractionjobid)
+        REFERENCES frameextractionjob(id)
+);
+
+
+CREATE TABLE frameannotation
+(
+    id BIGSERIAL PRIMARY KEY,
+
+    frameimageid BIGINT NOT NULL,
+    labelclassid BIGINT NOT NULL,
+
+    bbox_xmin INTEGER NOT NULL,
+    bbox_ymin INTEGER NOT NULL,
+
+    bbox_xmax INTEGER NOT NULL,
+    bbox_ymax INTEGER NOT NULL,
+
+    createdat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updatedat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_frameannotation_frame
+        FOREIGN KEY(frameimageid)
+        REFERENCES frameimage(id),
+
+    CONSTRAINT fk_frameannotation_label
+        FOREIGN KEY(labelclassid)
+        REFERENCES labelclass(id)
+);
+
+CREATE TABLE frameannotation
+(
+    id BIGSERIAL PRIMARY KEY,
+
+    frameimageid BIGINT NOT NULL,
+    labelclassid BIGINT NOT NULL,
+
+    x1 INTEGER NOT NULL,
+    y1 INTEGER NOT NULL,
+
+    x2 INTEGER NOT NULL,
+    y2 INTEGER NOT NULL,
+
+    createdat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updatedat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_frameannotation_frame
+        FOREIGN KEY(frameimageid)
+        REFERENCES frameimage(id),
+
+    CONSTRAINT fk_frameannotation_label
+        FOREIGN KEY(labelclassid)
+        REFERENCES labelclass(id)
+);

@@ -56,3 +56,19 @@ ON InferenceTest(ModelVersionId);
 
 ALTER TABLE frameextractionjob
 ADD COLUMN updatedat TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+CREATE INDEX ix_labelclass_categoryid
+ON labelclass(categoryid);
+
+CREATE INDEX ix_frameimage_job
+ON frameimage(frameextractionjobid);
+
+CREATE INDEX ix_frameimage_status
+ON frameimage(annotationstatus);
+
+
+CREATE INDEX ix_frameannotation_frameimageid
+ON frameannotation(frameimageid);
+
+CREATE INDEX ix_frameannotation_labelclassid
+ON frameannotation(labelclassid);

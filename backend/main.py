@@ -16,6 +16,12 @@ from api.videos.routes import router as video_router # for videos, which are ind
 
 from api.frame_extraction_jobs.routes import router as frame_extraction_job_router # for frame extraction jobs, which are used to extract frames from videos for training and evaluation of anomaly detection models.
 
+from api.label_classes.routes import  router as label_class_router  # for creating labels for training model with labelled datasets
+
+from api.frame_images.routes import  router as frame_image_router # for creating frame labelling 
+
+from api.frame_annotations import  router as frame_annotation_router # for frame labeling in application
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION
@@ -28,6 +34,9 @@ app.include_router(dataset_router)
 app.include_router(datasetversion_router)
 app.include_router(video_router)
 app.include_router(frame_extraction_job_router)
+app.include_router(label_class_router)
+app.include_router(frame_image_router)
+app.include_router(frame_annotation_router)
 
 @app.get("/")
 def root():
