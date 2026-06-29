@@ -1,54 +1,24 @@
-# Python
-venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Environment
-.env
-.env.*
-
 # Logs
-logs/
+logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# VS
-.vs/
-.vscode/
+node_modules
+dist
+dist-ssr
+*.local
 
-# Python Cache
-.pytest_cache/
-
-# Laravel
-node_modules/
-vendor/
-
-# Storage
-storage/uploaded_videos/
-storage/extracted_frames/
-storage/processed_frames/
-storage/duplicate_removed/
-
-# Models
-models/
-
-# Temporary
-temp/
-
-# Windows
-Thumbs.db
-Desktop.ini
-
-# Database Backups
-backups/
-
-# Training Output
-runs/
-
-# Ultralytics
-wandb/
-
-# PostgreSQL Dumps
-*.backup
-*.sql.bak
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

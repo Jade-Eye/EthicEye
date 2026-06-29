@@ -1,0 +1,15 @@
+path: dataset_version_1
+train: images
+val: images
+
+names:
+  0: potential_snatcher
+  1: pedestrian
+  2: motorcycle
+  3: bag
+  4: mobile_phone
+  5: potential_snatcher
+  6: potential_victim
+  7: snatcher
+  8: victim
+  9: accomplice

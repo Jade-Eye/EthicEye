@@ -66,10 +66,22 @@ class LabelClassService:
             categoryid=request.categoryid,
             name=request.name,
             description=request.description,
-            labeltype=request.labeltype
+            labeltype=request.labeltype,
+            color=request.color
         )
 
         return self.repository.create(
             db,
             label
         )
+    
+    def update_label(self,db,label_id:int,request):
+        label=(self.repository.get_by_id(db,label_id))
+        if label is None:
+            raise HTTPException(status_code=404,detail="Label not found")
+        label.description=(request.description)
+        label.labeltype=(request.labeltype)
+        label.color=(request.color)
+        label.status=(request.status)
+
+        return(self.repository.update(db,label))

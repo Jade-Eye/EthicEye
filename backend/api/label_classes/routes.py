@@ -14,6 +14,8 @@ from schemas.label_class_schema import (
     LabelClassResponse
 )
 
+from schemas.label_class_schema import ( LabelClassUpdate )
+
 router = APIRouter(
     prefix="/api/label-classes",
     tags=["Label Classes"]
@@ -58,3 +60,7 @@ def get_by_category(
         db,
         category_id
     )
+
+@router.put("/{label_id}",response_model=LabelClassResponse)
+def update_label(label_id:int,request:LabelClassUpdate,db:Session=Depends(get_db)):
+    return(service.update_label(db,label_id,request))

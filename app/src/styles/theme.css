@@ -1,0 +1,54 @@
+/*
+=========================================================
+EthicEye Global Theme
+
+Dark Cyber Security Theme
+=========================================================
+*/
+
+:root {
+
+    --background: #07111f;
+
+    --surface: #101b2c;
+
+    --surface-light: #172438;
+
+    --primary: #5b7cff;
+
+    --primary-hover: #6d8aff;
+
+    --success: #16c784;
+
+    --danger: #ff5c7c;
+
+    --warning: #ffb648;
+
+    --text-primary: #ffffff;
+
+    --text-secondary: #a0aec0;
+
+    --border: #24324a;
+
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family:
+        Inter,
+        Segoe UI,
+        sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    overflow-x: hidden;
+}

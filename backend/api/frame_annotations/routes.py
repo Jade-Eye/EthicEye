@@ -70,3 +70,41 @@ def get_frame_annotations(
         db,
         frame_id
     )
+
+
+"""
+Get annotations for a specific frame.
+"""
+
+@router.get(
+    "/frame/{frame_id}",
+    response_model=list[
+        FrameAnnotationResponse
+    ]
+)
+def get_by_frame(
+    frame_id: int,
+    db: Session = Depends(get_db)
+):
+
+    return (
+        service.get_by_frame(
+            db,
+            frame_id
+        )
+    )
+
+@router.delete(
+    "/{annotation_id}"
+)
+def delete_annotation(
+    annotation_id: int,
+    db: Session = Depends(get_db)
+):
+
+    return (
+        service.delete_annotation(
+            db,
+            annotation_id
+        )
+    )

@@ -56,3 +56,8 @@ class LabelClassRepository:
         db.refresh(label_class)
 
         return label_class
+    
+    def update(self,db:Session,label:LabelClass):
+        db.commit()
+        db.refresh(label)
+        return label

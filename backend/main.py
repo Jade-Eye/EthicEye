@@ -22,9 +22,40 @@ from api.frame_images.routes import  router as frame_image_router # for creating
 
 from api.frame_annotations import  router as frame_annotation_router # for frame labeling in application
 
+from api.yolo_exports.routes import ( router as yolo_export_router ) # for saved data in yolo format
+
+from api.training_jobs import ( router as training_job_router ) # for yolo training phase
+
+from fastapi.staticfiles import StaticFiles # accessing physical file
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.dashboard import ( router as dashboard_router ) # Dashboard data loader
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION
+)
+# ---------------------------------------------------------
+# CORS Configuration
+#
+# Allows React frontend to access FastAPI backend.
+# ---------------------------------------------------------
+
+app.add_middleware(
+    CORSMiddleware,
+
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"]
 )
 #----------------------------------------------------------------
 # Include API routers
@@ -37,6 +68,10 @@ app.include_router(frame_extraction_job_router)
 app.include_router(label_class_router)
 app.include_router(frame_image_router)
 app.include_router(frame_annotation_router)
+app.include_router(yolo_export_router)
+app.include_router(training_job_router)
+app.include_router(dashboard_router)
+app.mount("/storage",StaticFiles(directory="../storage"),name="storage")
 
 @app.get("/")
 def root():

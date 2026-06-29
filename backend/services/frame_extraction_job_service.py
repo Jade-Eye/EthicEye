@@ -40,8 +40,8 @@ from services.duplicate_frame_service import (
 
 class FrameExtractionJobService:
     """
-    Handles creation and execution of
-    frame extraction jobs.
+    Handles creation and execution
+    of frame extraction jobs.
     """
 
     def __init__(self):
@@ -66,15 +66,19 @@ class FrameExtractionJobService:
             DuplicateFrameService()
         )
 
+    # -----------------------------------------------------
+    # Get all jobs
+    # -----------------------------------------------------
+
     def get_jobs(
         self,
         db
     ):
-        """
-        Return all extraction jobs.
-        """
-
         return self.job_repository.get_all(db)
+
+    # -----------------------------------------------------
+    # Create job
+    # -----------------------------------------------------
 
     def create_job(
         self,
@@ -82,15 +86,14 @@ class FrameExtractionJobService:
         request
     ):
         """
-        Create a new extraction job.
-
-        Validates that the video exists
-        before creating the job.
+        Create a frame extraction job.
         """
 
-        video = self.video_repository.get_by_id(
-            db,
-            request.videoid
+        video = (
+            self.video_repository.get_by_id(
+                db,
+                request.videoid
+            )
         )
 
         if video is None:
@@ -109,24 +112,30 @@ class FrameExtractionJobService:
             job
         )
 
+    # -----------------------------------------------------
+    # Execute extraction
+    # -----------------------------------------------------
+
     def execute_job(
         self,
         db,
         job_id: int
     ):
         """
-        Execute frame extraction and
-        register all extracted frames
-        in the database.
+        Extract frames from video and
+        register every extracted image
+        inside FrameImage table.
         """
 
-        # ----------------------------------------
+        # ---------------------------------------------
         # Validate job
-        # ----------------------------------------
+        # ---------------------------------------------
 
-        job = self.job_repository.get_by_id(
-            db,
-            job_id
+        job = (
+            self.job_repository.get_by_id(
+                db,
+                job_id
+            )
         )
 
         if job is None:
@@ -135,13 +144,15 @@ class FrameExtractionJobService:
                 detail="Job not found"
             )
 
-        # ----------------------------------------
+        # ---------------------------------------------
         # Validate video
-        # ----------------------------------------
+        # ---------------------------------------------
 
-        video = self.video_repository.get_by_id(
-            db,
-            job.videoid
+        video = (
+            self.video_repository.get_by_id(
+                db,
+                job.videoid
+            )
         )
 
         if video is None:
@@ -149,10 +160,38 @@ class FrameExtractionJobService:
                 status_code=404,
                 detail="Video not found"
             )
+        
 
-        # ----------------------------------------
-        # Mark job as running
-        # ----------------------------------------
+        # ---------------------------------------------
+        # Prevent re-execution
+        # ---------------------------------------------
+
+        if job.status == "Completed":
+            raise HTTPException(
+                status_code=400,
+                detail="Job already executed"
+            )
+
+        existing_images = (
+            self.frame_image_repository
+            .get_by_job(
+                db,
+                job.id
+            )
+        )
+
+        if existing_images:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Frames already registered "
+                    "for this extraction job"
+                )
+            )
+
+        # ---------------------------------------------
+        # Mark running
+        # ---------------------------------------------
 
         job.status = "Running"
 
@@ -163,9 +202,9 @@ class FrameExtractionJobService:
             job
         )
 
-        # ----------------------------------------
-        # Build output folder
-        # ----------------------------------------
+        # ---------------------------------------------
+        # Output directory
+        # ---------------------------------------------
 
         output_directory = (
             Path("../storage/extracted_frames")
@@ -175,11 +214,11 @@ class FrameExtractionJobService:
             f"job_{job.id}"
         )
 
-        # ----------------------------------------
+        # ---------------------------------------------
         # Extract frames
-        # ----------------------------------------
+        # ---------------------------------------------
 
-        saved_frames = (
+        result = (
             self.frame_service.extract_frames(
                 video_path=video.filepath,
                 output_directory=str(
@@ -191,9 +230,9 @@ class FrameExtractionJobService:
             )
         )
 
-        # ----------------------------------------
-        # Register extracted images
-        # ----------------------------------------
+        # ---------------------------------------------
+        # Register frame images
+        # ---------------------------------------------
 
         images = []
 
@@ -218,7 +257,8 @@ class FrameExtractionJobService:
                     filename=image_path.name,
                     filepath=str(image_path),
                     width=width,
-                    height=height
+                    height=height,
+                    annotationstatus="Pending"
                 )
             )
 
@@ -229,18 +269,20 @@ class FrameExtractionJobService:
                 images
             )
 
-        # ----------------------------------------
+        # ---------------------------------------------
         # Update job statistics
-        # ----------------------------------------
+        # ---------------------------------------------
 
         job.totalframesextracted = (
-            saved_frames
+            result["saved_frames"]
         )
 
-        job.duplicateframesremoved = 0
+        job.duplicateframesremoved = (
+            result["removed_duplicates"]
+        )
 
         job.remainingframes = (
-            saved_frames
+            result["remaining_frames"]
         )
 
         job.status = "Completed"
@@ -254,19 +296,25 @@ class FrameExtractionJobService:
             job
         )
 
+    # -----------------------------------------------------
+    # Remove duplicate frames
+    # -----------------------------------------------------
+
     def execute_duplicate_removal(
         self,
         db,
         job_id: int
     ):
         """
-        Remove duplicate frames from
-        an already executed extraction job.
+        Remove duplicate images
+        after extraction.
         """
 
-        job = self.job_repository.get_by_id(
-            db,
-            job_id
+        job = (
+            self.job_repository.get_by_id(
+                db,
+                job_id
+            )
         )
 
         if job is None:
@@ -275,22 +323,38 @@ class FrameExtractionJobService:
                 detail="Job not found"
             )
 
+        video = (
+            self.video_repository.get_by_id(
+                db,
+                job.videoid
+            )
+        )
+
+        if video is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Video not found"
+            )
+
         frame_directory = (
-            f"../storage/extracted_frames/"
-            f"dataset_version_"
-            f"{job.video.datasetversionid}/"
+            Path("../storage/extracted_frames")
+            /
+            f"dataset_version_{video.datasetversionid}"
+            /
             f"job_{job.id}"
         )
 
         cleaned_directory = (
-            f"{frame_directory}_cleaned"
+            Path(
+                f"{frame_directory}_cleaned"
+            )
         )
 
         result = (
             self.duplicate_service
             .remove_duplicates(
-                frame_directory,
-                cleaned_directory
+                str(frame_directory),
+                str(cleaned_directory)
             )
         )
 

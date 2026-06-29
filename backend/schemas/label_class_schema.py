@@ -16,6 +16,8 @@ class LabelClassCreate(BaseModel):
 
     labeltype: str
 
+    color: str = "#FF0000"
+
 
 class LabelClassUpdate(BaseModel):
 
@@ -24,6 +26,8 @@ class LabelClassUpdate(BaseModel):
     description: Optional[str] = None
 
     labeltype: str
+    
+    color: str
 
     status: str
 
@@ -41,6 +45,8 @@ class LabelClassResponse(BaseModel):
     labeltype: str
 
     status: str
+    
+    color: str
 
     class Config:
         from_attributes = True

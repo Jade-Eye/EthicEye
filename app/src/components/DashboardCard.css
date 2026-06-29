@@ -1,0 +1,24 @@
+.card {
+
+    background: #111c2f;
+
+    border: 1px solid #1d2b44;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    min-height: 140px;
+}
+
+.card h4 {
+
+    color: #8fa1be;
+
+    margin-bottom: 12px;
+}
+
+.card h2 {
+
+    font-size: 40px;
+}

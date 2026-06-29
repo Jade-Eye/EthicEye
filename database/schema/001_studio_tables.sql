@@ -367,3 +367,39 @@ CREATE TABLE frameannotation
         FOREIGN KEY(labelclassid)
         REFERENCES labelclass(id)
 );
+
+
+
+
+CREATE TABLE trainingjob
+(
+    id BIGSERIAL PRIMARY KEY,
+
+    datasetversionid BIGINT NOT NULL,
+
+    modelname VARCHAR(255) NOT NULL,
+
+    modeltype VARCHAR(100) NOT NULL,
+
+    epochs INTEGER NOT NULL,
+
+    batchsize INTEGER NOT NULL,
+
+    imagewidth INTEGER NOT NULL,
+
+    imageheight INTEGER NOT NULL,
+
+    status VARCHAR(50) NOT NULL DEFAULT 'Pending',
+
+    trainingstartedat TIMESTAMP NULL,
+
+    trainingcompletedat TIMESTAMP NULL,
+
+    createdat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updatedat TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_trainingjob_datasetversion
+        FOREIGN KEY(datasetversionid)
+        REFERENCES datasetversion(id)
+);
