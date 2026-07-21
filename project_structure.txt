@@ -1,0 +1,416 @@
+Folder PATH listing for volume OS
+Volume serial number is 00000002 4EB9:86D6
+C:.
+|   .env
+|   .env.example
+|   .gitignore
+|   .hintrc
+|   alembic.ini
+|   compose.debug.yaml
+|   compose.yaml
+|   ProjectRoadmap.md
+|   project_structure.txt
+|   README.md
+|   
++---.vscode
+|       launch.json
+|       tasks.json
+|       
++---alembic
+|   |   env.py
+|   |   README
+|   |   script.py.mako
+|   |   
+|   \---versions
++---app
+|   |   .dockerignore
+|   |   .gitignore
+|   |   Dockerfile
+|   |   eslint.config.js
+|   |   index.html
+|   |   package-lock.json
+|   |   package.json
+|   |   README.md
+|   |   tsconfig.app.json
+|   |   tsconfig.json
+|   |   tsconfig.node.json
+|   |   vite.config.ts
+|   |   
+|   +---public
+|   |       favicon.svg
+|   |       icons.svg
+|   |       
+|   \---src
+|       |   App.css
+|       |   App.tsx
+|       |   index.css
+|       |   main.tsx
+|       |   
+|       +---assets
+|       +---components
+|       |       AnnotationCanvas.tsx
+|       |       BoundingBoxCanvas.tsx
+|       |       DashboardCard.css
+|       |       DashboardCard.tsx
+|       |       FrameViewer.tsx
+|       |       Header.css
+|       |       Header.tsx
+|       |       Navbar.tsx
+|       |       Sidebar.css
+|       |       Sidebar.tsx
+|       |       StatGrid.tsx
+|       |       
+|       +---layouts
+|       |       MainLayout.tsx
+|       |       
+|       +---pages
+|       |       AnnotationPage.tsx
+|       |       AnnotationStudioPage.tsx
+|       |       DashboardPage.tsx
+|       |       DatasetsPage.tsx
+|       |       DatasetVersionsPage.tsx
+|       |       FrameBrowserPage.tsx
+|       |       FrameImagesPage.tsx
+|       |       LabelClassesPage.tsx
+|       |       TrainingJobsPage.tsx
+|       |       VideosPage.tsx
+|       |       YoloExportPage.tsx
+|       |       
+|       +---services
+|       |       annotationService.ts
+|       |       api.ts
+|       |       dashboardService.ts
+|       |       datasetService.ts
+|       |       frameImageService.ts
+|       |       frameService.ts
+|       |       labelClassService.ts
+|       |       trainingJobService.ts
+|       |       videoService.ts
+|       |       yoloExportService.ts
+|       |       
+|       +---styles
+|       |       theme.css
+|       |       
+|       \---types
+|               Annotation.ts
+|               DashboardStatistics.ts
+|               Dataset.ts
+|               DatasetVersion.ts
+|               FrameAnnotation.ts
+|               FrameImage.ts
+|               LabelClass.ts
+|               LabelClassUpdate.ts
+|               TrainingJob.ts
+|               Video.ts
+|               
++---backend
+|   |   .env
+|   |   .env.example
+|   |   alembic.ini
+|   |   main.py
+|   |   requirements.txt
+|   |   
+|   +---alembic
+|   |   |   env.py
+|   |   |   README
+|   |   |   script.py.mako
+|   |   |   
+|   |   \---versions
+|   +---api
+|   |   |   __init__.py
+|   |   |   
+|   |   +---alerts
+|   |   +---cameras
+|   |   +---categories
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---dashboard
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---datasets
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---datasetversions
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---frame_annotations
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---frame_extraction_jobs
+|   |   |       routes.py
+|   |   |       
+|   |   +---frame_images
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---incidents
+|   |   +---inference
+|   |   |       routes.py
+|   |   |       
+|   |   +---label_classes
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---models
+|   |   |       routes.py
+|   |   |       
+|   |   +---model_versions
+|   |   |       routes.py
+|   |   |       
+|   |   +---training
+|   |   |       routes.py
+|   |   |       
+|   |   +---training_jobs
+|   |   |       routes.py
+|   |   |       __init__.py
+|   |   |       
+|   |   +---users
+|   |   +---videos
+|   |   |       routes.py
+|   |   |       
+|   |   \---yolo_exports
+|   |           routes.py
+|   |           __init__.py
+|   |           
+|   +---app
+|   +---core
+|   |       config.py
+|   |       constants.py
+|   |       exceptions.py
+|   |       security.py
+|   |       
+|   +---database
+|   |   |   base.py
+|   |   |   connection.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---migrations
+|   +---models
+|   |       base_model.py
+|   |       category.py
+|   |       dataset.py
+|   |       dataset_version.py
+|   |       frame_annotation.py
+|   |       frame_extraction_job.py
+|   |       frame_image.py
+|   |       inference_test.py
+|   |       label_class.py
+|   |       model_version.py
+|   |       training_job.py
+|   |       training_metric.py
+|   |       video.py
+|   |       __init__.py
+|   |       
+|   +---repositories
+|   |       category_repository.py
+|   |       dashboard_repository.py
+|   |       dataset_repository.py
+|   |       dataset_version_repository.py
+|   |       frame_annotation_repository.py
+|   |       frame_extraction_job_repository.py
+|   |       frame_image_repository.py
+|   |       label_class_repository.py
+|   |       model_repository.py
+|   |       model_version_repository.py
+|   |       training_job_repository.py
+|   |       training_repository.py
+|   |       video_repository.py
+|   |       __init__.py
+|   |       
+|   +---schemas
+|   |       category_schema.py
+|   |       dashboard_schema.py
+|   |       dataset_schema.py
+|   |       dataset_version_schema.py
+|   |       frame_annotation_schema.py
+|   |       frame_extraction_job_schema.py
+|   |       frame_image_schema.py
+|   |       label_class_schema.py
+|   |       model_schema.py
+|   |       model_version_schema.py
+|   |       training_job_schema.py
+|   |       training_schema.py
+|   |       video_schema.py
+|   |       yolo_export_schema.py
+|   |       __init__.py
+|   |       
+|   +---services
+|   |       category_service.py
+|   |       dashboard_service.py
+|   |       dataset_service.py
+|   |       dataset_version_service.py
+|   |       duplicate_frame_service.py
+|   |       frame_annotation_service.py
+|   |       frame_extraction_job_service.py
+|   |       frame_image_service.py
+|   |       frame_service.py
+|   |       inference_service.py
+|   |       label_class_service.py
+|   |       metrics_service.py
+|   |       model_registry_service.py
+|   |       model_version_service.py
+|   |       training_job_service.py
+|   |       training_service.py
+|   |       video_service.py
+|   |       yolo_export_service.py
+|   |       __init__.py
+|   |       
+|   +---tests
+|   +---utils
+|   \---workers
++---backups
++---database
+|   +---procedures
+|   +---schema
+|   |       001_studio_tables.sql
+|   |       002_indexes.sql
+|   |       003_pgvector.sql
+|   |       
+|   +---seed
+|   \---views
++---datasets
+|   +---Fall
+|   +---Fire
+|   +---Harassment
+|   +---Intrusion
+|   +---Snatching
+|   +---Theft
+|   \---_templates
+|       +---exports
+|       +---images
+|       \---labels
++---docker
++---docs
+|       00A_EngineeringPrinciples.md
+|       00B_ArchitecturalLaws.md
+|       00C_EthicEyeManifesto.md
+|       01_SystemArchitecture.md
+|       02A_CognitiveStates.md
+|       02B_DataFlowArchitecture.md
+|       03_AIArchitecture.md
+|       04_DatabaseArchitecture.md
+|       05_APIArchitecture.md
+|       06_DeveloperStudioArchitecture.md
+|       07_RuntimeArchitecture.md
+|       08_EventIntelligenceEngine.md
+|       09_DatasetManagement.md
+|       10_AnnotationArchitecture.md
+|       11_ModelArchitecture.md
+|       12_TrainingArchitecture.md
+|       13_DeploymentArchitecture.md
+|       14_KnowledgeGraph.md
+|       15_AISupervisor.md
+|       16_SecurityArchitecture.md
+|       17_ExtensibilityGuide.md
+|       18_ProjectRoadmap.md
+|       19A_DatabaseTables.md
+|       19_DatabaseSchema.md
+|       20_RESTAPIReference.md
+|       21_BackendImplementationGuide.md
+|       22_FrontendArchitecture.md
+|       23_DeveloperStudioSpecification.md
+|       24_TestingStrategy.md
+|       25_OperationsManual.md
+|       26_CodingStandards.md
+|       27_SecurityImplementationGuide.md
+|       28_PerformanceOptimizationGuide.md
+|       29_LoggingAndObservability.md
+|       30_CI_CD_DevOpsGuide.md
+|       31_PluginSDK.md
+|       32_DeveloperHandbook.md
+|       33_UserManual.md
+|       34_AdministratorManual.md
+|       35_ResearchAndFutureRoadmap.md
+|       APIReference.md
+|       Architecture.md
+|       DatabaseDesign.md
+|       DeploymentGuide.md
+|       DeveloperGuide.md
+|       EngineeringPrinciples.md
+|       FutureScope.md
+|       ProjectVision.md
+|       StudioArchitecture.md
+|       StudioDatabase.md
+|       TrainingPipeline.md
+|       
++---logs
+|       application.log
+|       inference.log
+|       training.log
+|       
++---models
+|   +---harassment
+|   +---production
+|   +---snatching
+|   +---theft
+|   \---_registry
+|       +---archive
+|       \---production
++---scripts
+|       create_dataset_structure.py
+|       export_for_makesense.py
+|       extract_frames.py
+|       remove_duplicates.py
+|       split_dataset.py
+|       
++---storage
+|   +---duplicate_removed
+|   +---exports
+|   +---extracted_frames
+|   |   \---dataset_version_1
+|   |       \---job_1
+|   |               frame_000000.jpg
+|   |               frame_000001.jpg
+|   |               frame_000002.jpg
+|   |               frame_000003.jpg
+|   |               frame_000004.jpg
+|   |               frame_000005.jpg
+|   |               frame_000006.jpg
+|   |               frame_000007.jpg
+|   |               frame_000008.jpg
+|   |               frame_000009.jpg
+|   |               
+|   +---processed_frames
+|   +---uploaded_videos
+|   |   \---dataset_version_1
+|   |           Chain_Snatching14.mp4
+|   |           
+|   \---yolo_exports
+|       \---dataset_version_1
+|           |   data.yaml
+|           |   
+|           +---images
+|           |       frame_000000.jpg
+|           |       frame_000001.jpg
+|           |       frame_000002.jpg
+|           |       frame_000003.jpg
+|           |       frame_000004.jpg
+|           |       frame_000005.jpg
+|           |       frame_000006.jpg
+|           |       frame_000007.jpg
+|           |       frame_000008.jpg
+|           |       frame_000009.jpg
+|           |       
+|           \---labels
+|                   frame_000000.txt
+|                   frame_000001.txt
+|                   frame_000002.txt
+|                   frame_000003.txt
+|                   frame_000004.txt
+|                   frame_000005.txt
+|                   frame_000006.txt
+|                   frame_000007.txt
+|                   frame_000008.txt
+|                   frame_000009.txt
+|                   
++---temp
++---tests
+|       anotationAnalysis.py
+|       test1.py
+|       
+\---tools

@@ -1,57 +1,40 @@
 """
 EthicEye Base Model Mixin
 
-Purpose:
----------
-Provides common columns that are shared by almost every
-database entity in the system.
-
-Benefits:
----------
-1. Eliminates duplicate code.
-2. Ensures consistent primary keys.
-3. Provides automatic creation timestamps.
-4. Provides automatic update timestamps.
-5. Makes future migrations easier.
-
-Used By:
----------
-Category
-Dataset
-DatasetVersion
-Video
-TrainingJob
-ModelVersion
-InferenceTest
+Provides common fields shared by nearly every database entity.
 """
 
 from sqlalchemy import BigInteger
 from sqlalchemy import DateTime
+from sqlalchemy import Identity
 from sqlalchemy import func
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
+from datetime import datetime
 
-
-class AuditMixin:
+class BaseModelMixin:
     """
-    Common audit fields inherited by all entities.
+    Provides common fields inherited by all entities.
     """
 
-    # Unique record identifier
+    # Primary Key
     id: Mapped[int] = mapped_column(
         BigInteger,
-        primary_key=True
+        Identity(always=False),
+        primary_key=True,
     )
 
     # Record creation timestamp
-    createdat: Mapped[DateTime] = mapped_column(
-        DateTime,
-        server_default=func.now()
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
     )
 
-    # Last update timestamp
-    updatedat: Mapped[DateTime] = mapped_column(
-        DateTime,
+    # Record update timestamp
+    updated_at: Mapped[DateTime] = mapped_column(
+        DateTime(timezone=True),
         server_default=func.now(),
-        onupdate=func.now()
+        onupdate=func.now(),
+        nullable=False,
     )
